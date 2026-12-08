@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080D18" />
+  <title>ሰማ / Sema — Live Captions &amp; Deaf Support</title>
+  <!-- Google Fonts with Ethiopic & system fallbacks for 100% offline clarity -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. COOL FLAGSHIP DESIGN TOKENS (3 SWITCHABLE THEMES)
+       ========================================================================== */
+    :root {
+      /* Default: Cool Obsidian */
+      --bg: #080D18;
+      --bg-mesh: radial-gradient(circle at 12% 0%, rgba(34, 211, 238, 0.12), transparent 42%),
+                 radial-gradient(circle at 88% 8%, rgba(59, 130, 246, 0.12), transparent 40%);
+      --surface: rgba(17, 24, 39, 0.78);
+      --surface-solid: #111827;
+      --surface-elevated: #162033;
+      --surface-glass: rgba(11, 17, 30, 0.84);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(34, 211, 238, 0.38);
+
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+
+      --accent-cyan: #22D3EE;
+      --accent-cobalt: #3B82F6;
+      --accent-grad: linear-gradient(135deg, #22D3EE 0%, #3B82F6 100%);
+      --accent-solid: #22D3EE;
+      --accent-soft: rgba(34, 211, 238, 0.14);
+
+      --emerald: #34D399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --rose: #FB7185;
+      --rose-soft: rgba(251, 113, 133, 0.16);
+      --interim: #67E8F9;
+
+      --radius-sm: 11px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.48);
+      --shadow-glow: 0 0 24px rgba(34, 211, 238, 0.28);
+
+      --caption-size: 21px;
+      --header-pad-top: max(env(safe-area-inset-top, 0px), 8px);
+      --nav-pad-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+    }
+
+    /* Theme 2: Cool Platinum (Light) */
+    body.theme-platinum {
+      --bg: #F4F7FB;
+      --bg-mesh: radial-gradient(circle at 12% 0%, rgba(37, 99, 235, 0.06), transparent 45%),
+                 radial-gradient(circle at 88% 4%, rgba(8, 145, 178, 0.06), transparent 45%);
+      --surface: #FFFFFF;
+      --surface-solid: #FFFFFF;
+      --surface-elevated: #F8FAFC;
+      --surface-glass: rgba(255, 255, 255, 0.88);
+      --border: #DDE6F2;
+      --border-strong: rgba(37, 99, 235, 0.35);
+
+      --text: #0F172A;
+      --text-muted: #64748B;
+
+      --accent-cyan: #0891B2;
+      --accent-cobalt: #2563EB;
+      --accent-grad: linear-gradient(135deg, #0891B2 0%, #2563EB 100%);
+      --accent-solid: #2563EB;
+      --accent-soft: rgba(37, 99, 235, 0.10);
+
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+      --amber: #D97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --rose: #E11D48;
+      --rose-soft: rgba(225, 29, 72, 0.12);
+      --interim: #0891B2;
+
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.12);
+      --shadow-glow: 0 6px 20px rgba(37, 99, 235, 0.24);
+    }
+
+    /* Theme 3: High Contrast (Accessibility) */
+    body.theme-contrast {
+      --bg: #000000;
+      --bg-mesh: none;
+      --surface: #0A0A0A;
+      --surface-solid: #0A0A0A;
+      --surface-elevated: #141414;
+      --surface-glass: rgba(0, 0, 0, 0.96);
+      --border: #38BDF8;
+      --border-strong: #FACC15;
+
+      --text: #FFFFFF;
+      --text-muted: #E2E8F0;
+
+      --accent-cyan: #38BDF8;
+      --accent-cobalt: #38BDF8;
+      --accent-grad: #38BDF8;
+      --accent-solid: #38BDF8;
+      --accent-soft: rgba(56, 189, 248, 0.24);
+
+      --emerald: #34D399;
+      --emerald-soft: rgba(52, 211, 153, 0.24);
+      --amber: #FACC15;
+      --amber-soft: rgba(250, 204, 21, 0.24);
+      --rose: #FB7185;
+      --rose-soft: rgba(251, 113, 133, 0.24);
+      --interim: #FACC15;
+
+      --shadow-sm: none;
+      --shadow-md: none;
+      --shadow-glow: 0 0 0 2px #FACC15;
+    }
+
+    body.theme-contrast .panel,
+    body.theme-contrast .transcript-wrap,
+    body.theme-contrast .interim-box,
+    body.theme-contrast .mic-dock,
+    body.theme-contrast .note-card,
+    body.theme-contrast .phrase-card,
+    body.theme-contrast .modal-card {
+      border-width: 2px;
+    }
+
+    body.theme-contrast .caption-text,
+    body.theme-contrast .interim-text {
+      font-weight: 800;
+    }
+
+    /* Safe-area spacing for Android Capacitor */
+    html.is-capacitor {
+      --header-pad-top: max(env(safe-area-inset-top, 0px), 10px);
+      --nav-pad-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg);
+      background-image: var(--bg-mesh);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', 'Nyala', 'Abyssinica SIL', system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    /* Smooth Rose Screen-Border Flash for Offline Sound Radar */
+    body.radar-alert-active::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 300;
+      border: 5px solid var(--rose);
+      box-shadow: inset 0 0 42px rgba(251, 113, 133, 0.5);
+      animation: borderFlash 850ms ease-in-out infinite;
+    }
+
+    @keyframes borderFlash {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      transition: transform 180ms ease, background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
+    }
+
+    button:active { transform: scale(0.96); }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent-solid);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       2. FULL-VIEWPORT FLEX SHELL (100dvh)
+       ========================================================================== */
+    .app-shell {
+      max-width: 920px;
+      margin: 0 auto;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Frosted Sticky Top Header */
+    .top-header {
+      flex-shrink: 0;
+      z-index: 50;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: var(--header-pad-top) 14px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.69rem;
+      font-weight: 700;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      white-space: nowrap;
+    }
+
+    .conn-pill.offline {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .conn-pill.turbo {
+      background: var(--accent-soft);
+      color: var(--accent-solid);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .size-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      height: 34px;
+    }
+
+    .size-stepper button {
+      padding: 0 9px;
+      height: 100%;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .size-stepper button:hover { background: var(--accent-soft); color: var(--accent-solid); }
+    .size-stepper .div { width: 1px; height: 15px; background: var(--border); }
+
+    .icon-pill-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-pill-btn:hover { border-color: var(--border-strong); background: var(--accent-soft); }
+
+    /* Scrollable Main Stage */
+    .main-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 10px 12px 12px;
+    }
+
+    .view-section {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+    }
+    .view-section.active {
+      display: flex;
+      animation: fadeUp 180ms ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Frosted 4-Tab Bottom Navigation */
+    .bottom-nav {
+      flex-shrink: 0;
+      z-index: 50;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px var(--nav-pad-bottom);
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--text-muted);
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 4px 2px;
+      border-radius: var(--radius-sm);
+      position: relative;
+    }
+    .nav-btn svg { width: 20px; height: 20px; stroke-width: 2; }
+    .nav-btn.active { color: var(--accent-solid); }
+    .nav-btn.active::after {
+      content: '';
+      position: absolute;
+      top: -6px;
+      width: 26px;
+      height: 3px;
+      border-radius: 0 0 4px 4px;
+      background: var(--accent-grad);
+    }
+
+    /* ==========================================================================
+       3. SHARED COMPONENTS
+       ========================================================================== */
+    .panel {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.83rem;
+      min-height: 40px;
+    }
+
+    .btn-primary {
+      background: var(--accent-grad);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-glow);
+    }
+    body.theme-contrast .btn-primary { color: #000000; }
+
+    .btn-outline {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--border-strong); }
+
+    .btn-danger {
+      background: var(--rose-soft);
+      border: 1px solid rgba(251, 113, 133, 0.3);
+      color: var(--rose);
+    }
+
+    .btn-amber {
+      background: var(--amber-soft);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--amber);
+    }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 5px 10px;
+      font-size: 0.77rem;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-size: 0.92rem;
+      min-height: 42px;
+    }
+
+    textarea.input-field {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       4. TAB 1: LIVE CAPTIONING STUDIO
+       ========================================================================== */
+    .presets-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    .preset-chip {
+      padding: 7px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 34px;
+    }
+
+    .preset-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-solid);
+      color: var(--accent-solid);
+    }
+
+    /* Compact Dual-Language & Speed Control Card */
+    .control-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+      gap: 2px;
+      flex: 1;
+    }
+
+    .pill-opt {
+      flex: 1;
+      padding: 5px 6px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .pill-opt.active {
+      background: var(--accent-grad);
+      color: #FFFFFF;
+    }
+    body.theme-contrast .pill-opt.active { color: #000000; }
+
+    .pill-opt.amber-opt.active {
+      background: var(--amber);
+      color: #080D18;
+    }
+
+    .anchor-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-solid);
+      font-size: 0.71rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Live Transcript Feed (Maximized Vertical Space) */
+    .transcript-wrap {
+      flex: 1;
+      min-height: 150px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .transcript-feed {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      scroll-behavior: smooth;
+    }
+
+    .empty-state {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px 14px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .caption-card {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .caption-card.starred {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .caption-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .script-badge {
+      display: inline-flex;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-solid);
+      font-weight: 800;
+      font-size: 0.65rem;
+      margin-right: 6px;
+    }
+
+    .script-badge.mixed {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .caption-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+    .mini-icon-btn:hover { background: var(--accent-soft); color: var(--accent-solid); }
+    .mini-icon-btn.starred { color: var(--amber); background: var(--amber-soft); }
+
+    .caption-text {
+      font-size: var(--caption-size);
+      line-height: 1.55;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .scroll-bottom-pill {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-grad);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      z-index: 10;
+    }
+    body.theme-contrast .scroll-bottom-pill { color: #000000; }
+
+    /* Live Interim Caption Box + 5 Real-Time Equalizer Bars */
+    .interim-box {
+      flex-shrink: 0;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      margin-bottom: 8px;
+    }
+
+    .interim-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .engine-chip {
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.66rem;
+      color: var(--emerald);
+    }
+    .engine-chip.offline { color: var(--amber); }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      border-radius: 3px;
+      background: var(--accent-solid);
+      transition: height 65ms linear;
+    }
+
+    .eq-bars.web-pulse .eq-bar:nth-child(1) { animation: eqW 0.7s ease-in-out infinite 0.0s; }
+    .eq-bars.web-pulse .eq-bar:nth-child(2) { animation: eqW 0.7s ease-in-out infinite 0.14s; }
+    .eq-bars.web-pulse .eq-bar:nth-child(3) { animation: eqW 0.7s ease-in-out infinite 0.28s; }
+    .eq-bars.web-pulse .eq-bar:nth-child(4) { animation: eqW 0.7s ease-in-out infinite 0.10s; }
+    .eq-bars.web-pulse .eq-bar:nth-child(5) { animation: eqW 0.7s ease-in-out infinite 0.22s; }
+
+    @keyframes eqW {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+
+    .interim-text {
+      font-size: calc(var(--caption-size) * 0.94);
+      font-weight: 600;
+      color: var(--interim);
+      line-height: 1.45;
+      min-height: 28px;
+      word-break: break-word;
+    }
+
+    /* Action Mini-Bar & Primary Mic Dock */
+    .mic-dock {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .mini-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .mic-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mic-main-btn {
+      flex: 1;
+      min-height: 50px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-grad);
+      color: #FFFFFF;
+      font-size: 0.94rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-glow);
+    }
+    body.theme-contrast .mic-main-btn { color: #000000; }
+
+    .mic-main-btn.listening {
+      background: var(--rose);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.55);
+      animation: micPulse 1.7s infinite;
+    }
+
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.55); }
+      70% { box-shadow: 0 0 0 11px rgba(251, 113, 133, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0); }
+    }
+
+    .quick-anchor-btn {
+      min-height: 50px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-solid);
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .error-banner {
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      font-size: 0.78rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       5. TAB 2: REPLY & GIANT 180° FLIP OVERLAY
+       ========================================================================== */
+    .phrases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 520px) { .phrases-grid { grid-template-columns: 1fr; } }
+
+    .phrase-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .phrase-card:hover { border-color: var(--border-strong); }
+
+    .phrase-del {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--rose-soft);
+      color: var(--rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .fullscreen-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+      padding: var(--header-pad-top) 16px var(--nav-pad-bottom);
+    }
+    .fullscreen-overlay.open { display: flex; }
+
+    .giant-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      transition: transform 280ms ease;
+    }
+    .giant-stage.flipped { transform: rotate(180deg); }
+
+    .giant-text {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    /* ==========================================================================
+       6. TAB 3 & 4: EXPANDABLE NOTES, RADAR & MODALS
+       ========================================================================== */
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .note-header {
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .note-body {
+      padding: 0 12px 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .radar-meter-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0;
+    }
+
+    .db-badge {
+      min-width: 68px;
+      text-align: center;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--accent-solid);
+    }
+
+    .radar-track {
+      flex: 1;
+      height: 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .radar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--accent-cyan), var(--amber), var(--rose));
+      transition: width 70ms linear;
+    }
+
+    .radar-alert-banner {
+      background: var(--rose-soft);
+      border: 1px solid var(--rose);
+      color: var(--rose);
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 8, 16, 0.76);
+      backdrop-filter: blur(6px);
+      z-index: 140;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 440px;
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      z-index: 250;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: var(--shadow-md);
+      transition: opacity 200ms ease, transform 200ms ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== FROSTED STICKY TOP HEADER ==================== -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12h3l2.5-6 4 12 3-8 2.5 2H22"/>
+          </svg>
+        </div>
+        <div class="brand-title-row">
+          <span class="brand-name">ሰማ / Sema</span>
+          <span id="headerConnPill" class="conn-pill">⚡ Online</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="size-stepper" role="group" aria-label="Caption font size">
+          <button id="fontDecBtn" type="button">A-</button>
+          <span class="div"></span>
+          <button id="fontIncBtn" type="button">A+</button>
+        </div>
+        <button id="themeCycleBtn" class="icon-pill-btn" type="button" title="Switch Theme" aria-label="Switch Theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== SCROLLABLE MAIN STAGE ==================== -->
+    <main class="main-stage">
+      <!-- Global Sound Radar Alert -->
+      <div id="radarAlertBanner" class="radar-alert-banner hidden" role="alert">
+        <span>🔔 ከፍተኛ ድምፅ ተሰምቷል! / Loud Sound Detected!</span>
+        <button id="dismissRadarBtn" class="btn btn-sm btn-danger" type="button">✕</button>
+      </div>
+
+      <!-- ==================== TAB 1: LIVE (ቀጥታ) ==================== -->
+      <section id="view-live" class="view-section active" aria-label="Live Captions">
+        <!-- Situation Presets -->
+        <div class="presets-row" role="group" aria-label="Situation Presets">
+          <button class="preset-chip active" data-preset="class" type="button">🎓 ክፍል / Class</button>
+          <button class="preset-chip" data-preset="meeting" type="button">💼 ስብሰባ / Meeting</button>
+          <button class="preset-chip" data-preset="talk" type="button">💬 ውይይት / Talk</button>
+        </div>
+
+        <!-- Compact Dual-Language & Speed Control Strip -->
+        <div class="control-strip">
+          <div class="control-row">
+            <div class="pill-group" role="group" aria-label="Language Mode">
+              <button class="pill-opt active" data-lang="both" type="button">🌐 አማ + EN</button>
+              <button class="pill-opt" data-lang="am-ET" type="button">አማርኛ</button>
+              <button class="pill-opt" data-lang="en-US" type="button">English</button>
+            </div>
+            <button id="anchorToggleBtn" class="anchor-btn" type="button" title="Switch primary anchor language">Anchor: አማ⇄EN</button>
+          </div>
+
+          <div class="control-row">
+            <div class="pill-group" role="group" aria-label="Speed Mode">
+              <button class="pill-opt amber-opt active" data-speed="auto" type="button">Auto (ራስ-ሰር)</button>
+              <button class="pill-opt amber-opt" data-speed="online" type="button">Fast Online (ፈጣን)</button>
+              <button class="pill-opt amber-opt" data-speed="offline" type="button">Offline (ያለ ኔት)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fatal / Actionable Error Banner -->
+        <div id="errorBanner" class="error-banner hidden">
+          <span id="errorBannerMsg"></span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button id="errorOfflineSettingsBtn" class="btn btn-sm btn-amber hidden" type="button">Offline Packs</button>
+            <button id="errorSwitchOnlineBtn" class="btn btn-sm btn-outline hidden" type="button">Switch Online</button>
+            <button id="closeErrorBannerBtn" type="button" style="font-weight:800; padding:2px 6px;">✕</button>
+          </div>
+        </div>
+
+        <!-- Live Transcript Feed -->
+        <div class="transcript-wrap">
+          <div id="transcriptFeed" class="transcript-feed" aria-live="polite">
+            <div id="emptyFeed" class="empty-state">
+              <div style="font-size:1.8rem; margin-bottom:6px;">🎙️</div>
+              <div style="font-weight:700; color:var(--text);">ቀጥታ ጽሑፍ ለመጀመር «አዳምጥ» ይጫኑ</div>
+              <div>Tap "Start Listening" for instant Amharic &amp; English captions.</div>
+            </div>
+            <div id="transcriptList"></div>
+          </div>
+          <button id="scrollBottomBtn" class="scroll-bottom-pill hidden" type="button">↓ Latest</button>
+        </div>
+
+        <!-- Pinned Frosted Live Interim Caption Box -->
+        <div class="interim-box">
+          <div class="interim-head">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span id="listeningStatusText">Paused / ዝግጁ</span>
+              <span id="activeEngineChip" class="engine-chip">Cloud Fast</span>
+            </div>
+            <div id="eqBars" class="eq-bars" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </div>
+          </div>
+          <div id="interimText" class="interim-text" style="opacity:0.65; font-size:0.9rem;">
+            ንግግር እዚህ በቀጥታ ይታያል... / Live words appear here...
+          </div>
+        </div>
+
+        <!-- Action Mini-Bar + Primary Mic Control Dock -->
+        <div class="mic-dock">
+          <div class="mini-action-bar">
+            <button id="saveSessionBtn" class="btn btn-outline btn-sm" type="button">💾 አስቀምጥ / Save</button>
+            <button id="clearSessionBtn" class="btn btn-danger btn-sm" type="button">🗑️ Clear</button>
+          </div>
+          <div class="mic-row">
+            <button id="micMainBtn" class="mic-main-btn" type="button">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>
+              </svg>
+              <span>አዳምጥ / Start Listening</span>
+            </button>
+            <button id="liveSwitchAnchorBtn" class="quick-anchor-btn hidden" type="button">⇄ አማ/EN</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: REPLY (መልስ) ==================== -->
+      <section id="view-reply" class="view-section" aria-label="Two-Way Reply">
+        <div class="panel">
+          <div style="font-weight:700; font-size:0.92rem; margin-bottom:7px;">መልስ ጽፈው ያሳዩ / Type &amp; Show Reply (100% Offline)</div>
+          <textarea id="replyTextarea" class="input-field" placeholder="በአማርኛ ወይም በእንግሊዝኛ ይጻፉ... / Type in Amharic or English..."></textarea>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:9px;">
+            <button id="showBigBtn" class="btn btn-primary" style="flex:1;" type="button">📺 በትልቁ አሳይ / Show Big</button>
+            <button id="speakReplyBtn" class="btn btn-outline" type="button">🔊 ተናገር / Speak</button>
+            <button id="clearReplyBtn" class="btn btn-outline" type="button" aria-label="Clear">✕</button>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; margin:2px 0 8px;">
+          <span style="font-weight:700; font-size:0.9rem;">ፈጣን መልሶች / Quick Phrases</span>
+          <button id="openAddPhraseBtn" class="btn btn-outline btn-sm" type="button">+ ጨምር / Add</button>
+        </div>
+        <div id="phrasesGrid" class="phrases-grid"></div>
+      </section>
+
+      <!-- ==================== TAB 3: NOTES (ማስታወሻ) ==================== -->
+      <section id="view-notes" class="view-section" aria-label="Saved Notes">
+        <div style="display:flex; gap:8px; margin-bottom:8px;">
+          <input id="notesSearchInput" class="input-field" type="search" placeholder="🔍 ማስታወሻ ፈልግ... / Search transcripts..." style="flex:1;" />
+        </div>
+        <div class="pill-group" style="margin-bottom:10px; flex:none;" role="group">
+          <button id="filterAllNotesBtn" class="pill-opt active" type="button">ሁሉም / All Lines</button>
+          <button id="filterStarNotesBtn" class="pill-opt amber-opt" type="button">⭐ ዋና ነጥቦች / Key Points Only</button>
+        </div>
+        <div id="notesList"></div>
+      </section>
+
+      <!-- ==================== TAB 4: TOOLS (መሣሪያ) ==================== -->
+      <section id="view-tools" class="view-section" aria-label="Tools and Settings">
+        <!-- 1. Offline Sound Radar -->
+        <div class="panel">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+            <span style="font-weight:800; font-size:0.95rem;">📡 የድምፅ ማስጠንቀቂያ / Offline Sound Radar</span>
+            <button id="toggleRadarBtn" class="btn btn-primary btn-sm" type="button">አብራ / ON</button>
+          </div>
+          <p style="margin:0; font-size:0.8rem; color:var(--text-muted);">
+            100% ኦፍላይን — የበር መንኳኳት፣ ክላክስ፣ ደወል ወይም ጥሪ ሲኖር በንዝረት እና በቀይ የስክሪን ጠርዝ ያሳውቃል። (ቀጥታ ጽሑፍ ሲጀምር በራሱ ይቆማል።)
+          </p>
+          <div class="radar-meter-row">
+            <div id="radarDbBadge" class="db-badge">-- dB</div>
+            <div class="radar-track"><div id="radarFill" class="radar-fill"></div></div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; font-size:0.8rem;">
+            <label for="radarSens"><strong>Sensitivity:</strong></label>
+            <input id="radarSens" type="range" min="1" max="3" step="1" value="2" style="flex:1; accent-color:var(--accent-solid);" />
+            <span id="radarSensLabel" style="font-weight:700; color:var(--accent-solid); min-width:58px;">Medium</span>
+          </div>
+        </div>
+
+        <!-- 2. Android Offline Language Pack Setup Card -->
+        <div class="panel">
+          <div style="font-weight:800; font-size:0.95rem; color:var(--amber); margin-bottom:6px;">📴 የኦፍላይን ቋንቋ መጫኛ / Android Offline Speech Packs</div>
+          <p style="margin:0 0 10px; font-size:0.8rem; color:var(--text-muted); line-height:1.6;">
+            <strong>አማርኛ፦</strong> ክፍል ውስጥ ያለ ኢንተርኔት በፍጥነት እንዲሠራ የአንድሮይድ ነፃ የኦፍላይን ቋንቋ (English እና Amharic) አንድ ጊዜ ያውርዱ።<br/>
+            <strong>English:</strong> Download Android's free on-device speech packs once for instant, zero-data offline classroom captions.
+          </p>
+          <button id="openOfflinePacksBtn" class="btn btn-amber btn-sm" style="width:100%;" type="button">
+            ⚙️ የኦፍላይን ቋንቋ ማውረጃ / Open Offline Speech Settings
+          </button>
+        </div>
+
+        <!-- 3. Appearance & Caption Preferences -->
+        <div class="panel">
+          <div style="font-weight:800; font-size:0.95rem; margin-bottom:9px;">🎨 የእይታ ቅንብር / Appearance &amp; Captions</div>
+          <div class="pill-group" style="width:100%; margin-bottom:10px;" role="group" aria-label="Theme Picker">
+            <button class="pill-opt active" data-theme="obsidian" type="button">Cool Obsidian</button>
+            <button class="pill-opt" data-theme="platinum" type="button">Cool Platinum</button>
+            <button class="pill-opt" data-theme="contrast" type="button">High Contrast</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; font-size:0.82rem; margin-bottom:10px;">
+            <label for="fontSlider"><strong>Font Size:</strong></label>
+            <input id="fontSlider" type="range" min="16" max="34" value="21" style="flex:1; accent-color:var(--accent-solid);" />
+            <span id="fontSliderVal" style="font-weight:700; min-width:36px;">21px</span>
+          </div>
+          <label style="display:flex; align-items:center; justify-content:space-between; font-size:0.84rem; font-weight:600;">
+            <span>ስክሪን አይጥፋ / Keep Screen Awake (WakeLock)</span>
+            <input id="wakeLockToggle" type="checkbox" checked style="width:19px; height:19px; accent-color:var(--accent-solid);" />
+          </label>
+        </div>
+
+        <!-- 4. Optional AI Bilingual Turbo Settings -->
+        <div class="panel">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+            <span style="font-weight:800; font-size:0.95rem; color:var(--accent-solid);">✨ AI Bilingual Turbo (Online)</span>
+            <input id="turboToggle" type="checkbox" style="width:19px; height:19px; accent-color:var(--accent-solid);" />
+          </div>
+          <p style="margin:0 0 8px; font-size:0.79rem; color:var(--text-muted);">
+            Optional: Uses your own Gemini API key (stored locally only, never shared) to transcribe 4.5s audio chunks via Gemini 2.5 Flash for ultra-accurate mixed Amharic + English code-switching when online. Falls back to Native/Web speech if offline.
+          </p>
+          <div style="display:flex; gap:6px; margin-bottom:6px;">
+            <input id="geminiKeyInput" class="input-field" type="password" placeholder="AIza... (Optional Gemini API Key)" />
+            <button id="saveKeyBtn" class="btn btn-outline btn-sm" type="button">Save</button>
+          </div>
+          <div id="turboStatusNote" style="font-size:0.75rem; color:var(--text-muted);">Status: Off (Using Native/Web Speech)</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FROSTED 4-TAB BOTTOM NAVIGATION ==================== -->
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button class="nav-btn active" data-view="live" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        <span>ቀጥታ / Live</span>
+      </button>
+      <button class="nav-btn" data-view="reply" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>መልስ / Reply</span>
+      </button>
+      <button class="nav-btn" data-view="notes" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>ማስታወሻ / Notes</span>
+      </button>
+      <button class="nav-btn" data-view="tools" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>መሣሪያ / Tools</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== FULLSCREEN GIANT 180° FLIP OVERLAY ==================== -->
+  <div id="fullscreenOverlay" class="fullscreen-overlay" role="dialog" aria-modal="true" aria-label="Giant Reply Display">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+      <button id="flipDisplayBtn" class="btn btn-outline btn-sm" type="button">🔄 ገልብጥ / 180° Flip</button>
+      <div style="display:flex; align-items:center; gap:6px; flex:1; max-width:200px;">
+        <span style="font-size:0.75rem; font-weight:700;">A</span>
+        <input id="giantZoomSlider" type="range" min="28" max="76" value="46" style="flex:1; accent-color:var(--accent-solid);" />
+        <span style="font-size:1rem; font-weight:800;">A</span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button id="fsSpeakBtn" class="btn btn-outline btn-sm" type="button" aria-label="Speak">🔊</button>
+        <button id="closeFsBtn" class="btn btn-primary btn-sm" type="button">✕ Close</button>
+      </div>
+    </div>
+    <div id="giantStage" class="giant-stage">
+      <div id="giantText" class="giant-text"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <div id="saveModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong>💾 ማስታወሻ አስቀምጥ / Save Session</strong>
+        <button id="closeSaveModalBtn" class="btn btn-outline btn-sm" type="button">✕</button>
+      </div>
+      <form id="saveSessionForm">
+        <input id="sessionTitleInput" class="input-field" type="text" placeholder="ምሳሌ፦ Physics Class / Team Meeting" required />
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:12px;">አስቀምጥ / Save Offline</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="clearModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="text-align:center;">
+      <h3 style="margin:0 0 8px;">ጽሑፉ ይጽዳ? / Clear Live Feed?</h3>
+      <p style="font-size:0.84rem; color:var(--text-muted); margin:0 0 14px;">ያልተቀመጡ መስመሮች ይጠፋሉ። / Unsaved lines will be cleared.</p>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button id="cancelClearBtn" class="btn btn-outline" type="button">ተው / Cancel</button>
+        <button id="confirmClearBtn" class="btn btn-danger" type="button">አጽዳ / Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="phraseModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong>+ ፈጣን መልስ ጨምር / Add Quick Phrase</strong>
+        <button id="closePhraseModalBtn" class="btn btn-outline btn-sm" type="button">✕</button>
+      </div>
+      <form id="addPhraseForm">
+        <input id="phraseAmInput" class="input-field" type="text" placeholder="አማርኛ / Amharic phrase *" required style="margin-bottom:8px;" />
+        <input id="phraseEnInput" class="input-field" type="text" placeholder="English phrase (optional)" style="margin-bottom:12px;" />
+        <button type="submit" class="btn btn-primary" style="width:100%;">Save / አስቀምጥ</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       SEMA (ሰማ) — PRODUCTION ENGINE & NATIVE SemaSpeechPlugin.java BRIDGE
+       ========================================================================== */
+    (function () {
+      'use strict';
+
+      // Exact Native Android Capacitor Bridge Contract
+      const NativeSpeech = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SemaSpeech;
+      const isCapacitor = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+      if (isCapacitor) document.documentElement.classList.add('is-capacitor');
+
+      const LS = {
+        prefs: 'sema_prod_prefs_v2',
+        notes: 'sema_prod_notes_v2',
+        phrases: 'sema_prod_phrases_v2',
+        apiKey: 'sema_gemini_key_v2'
+      };
+
+      const DEFAULT_PHRASES = [
+        { id: 'p1', am: 'እባክዎ ቀስ ብለው ይናገሩ', en: 'Please speak slowly' },
+        { id: 'p2', am: 'መስማት ይቸግረኛል፤ እባክዎ ፊትዎን ወደ እኔ ያዙሩ', en: 'I am hard of hearing, please face me' },
+        { id: 'p3', am: 'ጥያቄ አለኝ', en: 'I have a question' },
+        { id: 'p4', am: 'እባክዎ ይድገሙልኝ', en: 'Please repeat that' },
+        { id: 'p5', am: 'አመሰግናለሁ', en: 'Thank you' },
+        { id: 'p6', am: 'ይህን ጽሑፍ ያንብቡ', en: 'Please read this screen' },
+        { id: 'p7', am: 'ፈተናው መቼ ነው?', en: 'When is the exam?' },
+        { id: 'p8', am: 'በጽሑፍ ሊነግሩኝ ይችላሉ?', en: 'Can you write it down?' }
+      ];
+
+      const SAMPLE_NOTE = {
+        id: 'sample_lecture',
+        title: 'ናሙና — Inclusive Education Lecture',
+        preset: 'class',
+        createdAt: new Date().toLocaleString(),
+        lines: [
+          { id: 's1', time: '09:10', text: 'Good morning class. Today we discuss inclusive assistive tools.', starred: false },
+          { id: 's2', time: '09:12', text: 'ይህንን ዋና ነጥብ ለፈተና ያዙት፤ accessibility is a right.', starred: true },
+          { id: 's3', time: '09:15', text: 'እባክዎ ምዕራፍ ሁለትን በደንብ አንብቡ።', starred: true }
+        ]
+      };
+
+      let prefs = {
+        theme: 'obsidian',     // 'obsidian' | 'platinum' | 'contrast'
+        preset: 'class',       // 'class' | 'meeting' | 'talk'
+        langMode: 'both',      // 'both' | 'am-ET' | 'en-US'
+        anchor: 'am-ET',       // 'am-ET' | 'en-US'
+        speedMode: 'auto',     // 'auto' | 'online' | 'offline'
+        fontSize: 21,
+        wakeLock: true,
+        turbo: false
+      };
+
+      let savedNotes = [];
+      let customPhrases = [];
+      let liveLines = [];
+      let expandedNoteIds = new Set();
+      let notesStarOnly = false;
+      let isListening = false;
+      let wakeLock = null;
+      let nativeListenersBound = false;
+
+      function loadState() {
+        try {
+          const p = JSON.parse(localStorage.getItem(LS.prefs));
+          if (p) prefs = Object.assign(prefs, p);
+          const n = JSON.parse(localStorage.getItem(LS.notes));
+          savedNotes = Array.isArray(n) && n.length > 0 ? n : [SAMPLE_NOTE];
+          const ph = JSON.parse(localStorage.getItem(LS.phrases));
+          customPhrases = Array.isArray(ph) ? ph : [];
+          document.getElementById('geminiKeyInput').value = localStorage.getItem(LS.apiKey) || '';
+        } catch (e) {
+          savedNotes = [SAMPLE_NOTE];
+        }
+      }
+
+      function savePrefs() { localStorage.setItem(LS.prefs, JSON.stringify(prefs)); }
+      function saveNotes() { localStorage.setItem(LS.notes, JSON.stringify(savedNotes)); }
+      function savePhrases() { localStorage.setItem(LS.phrases, JSON.stringify(customPhrases)); }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => t.classList.remove('show'), 2600);
+      }
+
+      function esc(str) {
+        return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      function nowTime() {
+        return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function detectScriptBadge(text) {
+        const hasGeez = /[\u1200-\u137F]/.test(text);
+        const hasLatin = /[A-Za-z]/.test(text);
+        if (hasGeez && hasLatin) return { label: 'አማ+EN', cls: 'mixed' };
+        if (hasGeez) return { label: 'አማ', cls: '' };
+        return { label: 'EN', cls: '' };
+      }
+
+      function copyText(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('ተቀድቷል / Copied');
+        } catch (e) {
+          showToast('Copy failed');
+        }
+      }
+
+      function downloadFile(name, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      /* ------------------------------------------------------------------------
+         1. UI, THEME & WAKE LOCK SYNC
+         ------------------------------------------------------------------------ */
+      async function acquireWakeLock() {
+        if (!prefs.wakeLock) return;
+        try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
+      }
+      function releaseWakeLock() {
+        try { if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) {}
+      }
+
+      function isTurboActive() {
+        const key = (localStorage.getItem(LS.apiKey) || '').trim();
+        return !!(prefs.turbo && key && navigator.onLine && prefs.speedMode !== 'offline');
+      }
+
+      function updateStatusIndicators() {
+        const pill = document.getElementById('headerConnPill');
+        const engineChip = document.getElementById('activeEngineChip');
+        const turboNote = document.getElementById('turboStatusNote');
+        const online = navigator.onLine;
+        const key = (localStorage.getItem(LS.apiKey) || '').trim();
+
+        pill.classList.remove('offline', 'turbo');
+        engineChip.classList.remove('offline');
+
+        if (isTurboActive()) {
+          pill.classList.add('turbo');
+          pill.textContent = '✨ AI Turbo';
+          engineChip.textContent = 'AI Turbo (4.5s)';
+          turboNote.textContent = 'Status: Active (Online Gemini 2.5 Flash)';
+        } else if (prefs.speedMode === 'offline' || (prefs.speedMode === 'auto' && !online)) {
+          pill.classList.add('offline');
+          pill.textContent = '📴 Offline';
+          engineChip.classList.add('offline');
+          engineChip.textContent = 'On-Device Fast';
+          turboNote.textContent = prefs.turbo ? 'Status: Offline fallback (Native/Web)' : 'Status: Off';
+        } else {
+          pill.textContent = '⚡ Online';
+          engineChip.textContent = 'Cloud Fast';
+          turboNote.textContent = prefs.turbo && !key ? 'Status: Enter API key to activate Turbo' : 'Status: Off (Using Native/Web Speech)';
+        }
+      }
+
+      function applyUI() {
+        document.body.classList.remove('theme-platinum', 'theme-contrast');
+        if (prefs.theme === 'platinum') document.body.classList.add('theme-platinum');
+        if (prefs.theme === 'contrast') document.body.classList.add('theme-contrast');
+
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', prefs.theme === 'platinum' ? '#F4F7FB' : prefs.theme === 'contrast' ? '#000000' : '#080D18');
+
+        document.documentElement.style.setProperty('--caption-size', prefs.fontSize + 'px');
+        document.getElementById('fontSlider').value = prefs.fontSize;
+        document.getElementById('fontSliderVal').textContent = prefs.fontSize + 'px';
+
+        document.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('active', b.dataset.preset === prefs.preset));
+        document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('active', b.dataset.lang === prefs.langMode));
+        document.querySelectorAll('[data-speed]').forEach(b => b.classList.toggle('active', b.dataset.speed === prefs.speedMode));
+        document.querySelectorAll('[data-theme]').forEach(b => b.classList.toggle('active', b.dataset.theme === prefs.theme));
+
+        const isDual = prefs.langMode === 'both';
+        document.getElementById('anchorToggleBtn').classList.toggle('hidden', !isDual);
+        document.getElementById('anchorToggleBtn').textContent = prefs.anchor === 'am-ET' ? 'Anchor: አማ⇄EN' : 'Anchor: EN⇄አማ';
+        document.getElementById('liveSwitchAnchorBtn').classList.toggle('hidden', !(isDual && isListening));
+        document.getElementById('liveSwitchAnchorBtn').textContent = prefs.anchor === 'am-ET' ? '⇄ EN' : '⇄ አማ';
+
+        document.getElementById('wakeLockToggle').checked = !!prefs.wakeLock;
+        document.getElementById('turboToggle').checked = !!prefs.turbo;
+        updateStatusIndicators();
+      }
+
+      /* ------------------------------------------------------------------------
+         2. EQUALIZER, INTERIM & ERROR BANNER HELPERS
+         ------------------------------------------------------------------------ */
+      function setEqualizerLevel(level) {
+        const bars = document.querySelectorAll('#eqBars .eq-bar');
+        const clamped = Math.max(0, Math.min(1, Number(level) || 0));
+        const weights = [0.65, 0.9, 1.0, 0.85, 0.6];
+        bars.forEach((bar, i) => {
+          const h = Math.round(4 + clamped * 12 * weights[i]);
+          bar.style.height = h + 'px';
+        });
+      }
+
+      function setInterimText(text) {
+        const el = document.getElementById('interimText');
+        if (text && text.trim()) {
+          el.style.opacity = '1';
+          el.style.fontSize = '';
+          el.textContent = text;
+        } else if (isListening) {
+          el.style.opacity = '0.75';
+          el.style.fontSize = '0.9rem';
+          el.textContent = 'እያዳመጠ ነው... / Listening live...';
+        } else {
+          el.style.opacity = '0.65';
+          el.style.fontSize = '0.9rem';
+          el.textContent = 'ንግግር እዚህ በቀጥታ ይታያል... / Live words appear here...';
+        }
+      }
+
+      function showErrorBanner(msg, fatal) {
+        document.getElementById('errorBannerMsg').textContent = msg;
+        document.getElementById('errorOfflineSettingsBtn').classList.toggle('hidden', !fatal);
+        document.getElementById('errorSwitchOnlineBtn').classList.toggle('hidden', !(fatal && prefs.speedMode === 'offline'));
+        document.getElementById('errorBanner').classList.remove('hidden');
+      }
+
+      function hideErrorBanner() {
+        document.getElementById('errorBanner').classList.add('hidden');
+      }
+
+      function commitFinalLine(text) {
+        const clean = (text || '').trim();
+        if (!clean) return;
+        liveLines.push({
+          id: 'ln_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          time: nowTime(),
+          text: clean,
+          starred: false
+        });
+        renderTranscript();
+      }
+
+      function updateMicButtonUI() {
+        const btn = document.getElementById('micMainBtn');
+        const eq = document.getElementById('eqBars');
+        if (isListening) {
+          btn.classList.add('listening');
+          btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span>አቁም / Stop Listening</span>';
+          if (!NativeSpeech) eq.classList.add('web-pulse');
+        } else {
+          btn.classList.remove('listening');
+          btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg><span>አዳምጥ / Start Listening</span>';
+          eq.classList.remove('web-pulse');
+          setEqualizerLevel(0);
+          document.getElementById('listeningStatusText').textContent = 'Paused / ዝግጁ';
+        }
+        applyUI();
+      }
+
+      /* ------------------------------------------------------------------------
+         3. SPEECH RECOGNITION: NATIVE SemaSpeech + AI TURBO + WEB FALLBACK
+         ------------------------------------------------------------------------ */
+      let webRec = null;
+      let turboStream = null;
+      let turboRecorder = null;
+      let turboLoopTimer = null;
+
+      function bindNativeListenersOnce() {
+        if (!NativeSpeech || nativeListenersBound) return;
+        nativeListenersBound = true;
+
+        NativeSpeech.addListener('partialResults', ({ text, matches }) => {
+          const val = text || (matches && matches[0]) || '';
+          if (val) setInterimText(val);
+        });
+
+        NativeSpeech.addListener('finalResults', ({ text, matches }) => {
+          const val = text || (matches && matches[0]) || '';
+          if (val) {
+            commitFinalLine(val);
+            setInterimText('');
+          }
+        });
+
+        NativeSpeech.addListener('listeningState', ({ status, engine, offline }) => {
+          const statusEl = document.getElementById('listeningStatusText');
+          const chip = document.getElementById('activeEngineChip');
+          if (status === 'started') statusEl.textContent = 'Listening / እያዳመጠ';
+          else if (status === 'restarting') statusEl.textContent = 'Reconnecting...';
+          else statusEl.textContent = 'Paused / ዝግጁ';
+
+          if (typeof offline === 'boolean') {
+            chip.classList.toggle('offline', offline);
+            chip.textContent = offline ? 'On-Device Fast' : (engine || 'Cloud Fast');
+          }
+        });
+
+        NativeSpeech.addListener('audioLevel', ({ level }) => {
+          if (isListening) setEqualizerLevel(level);
+        });
+
+        NativeSpeech.addListener('error', ({ message, fatal }) => {
+          const msg = message || 'Speech recognition error';
+          if (fatal) {
+            showErrorBanner(msg, true);
+            stopListening();
+          } else {
+            showToast(msg);
+          }
+        });
+      }
+
+      // AI Bilingual Turbo (4.5s MediaRecorder chunks -> Gemini 2.5 Flash REST API)
+      function blobToBase64Raw(blob) {
+        return new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onloadend = () => resolve(String(r.result || '').split(',')[1] || '');
+          r.onerror = reject;
+          r.readAsDataURL(blob);
+        });
+      }
+
+      async function startTurboLoop() {
+        const apiKey = (localStorage.getItem(LS.apiKey) || '').trim();
+        if (!navigator.mediaDevices?.getUserMedia || !apiKey) return false;
+
+        try {
+          turboStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          document.getElementById('listeningStatusText').textContent = 'Listening (AI Turbo)';
+          document.getElementById('eqBars').classList.add('web-pulse');
+
+          const recordChunk = () => {
+            if (!isListening || !turboStream || !navigator.onLine) return;
+            const chunks = [];
+            const mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : 'audio/mp4';
+            turboRecorder = new MediaRecorder(turboStream, { mimeType: mime });
+
+            turboRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+            turboRecorder.onstop = async () => {
+              if (chunks.length > 0 && navigator.onLine) {
+                const blob = new Blob(chunks, { type: mime });
+                setInterimText('✨ Transcribing bilingual chunk...');
+                try {
+                  const b64 = await blobToBase64Raw(blob);
+                  const res = await fetch(
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+                    {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({
+                        contents: [{
+                          parts: [
+                            { text: 'Transcribe this audio verbatim. Preserve exact Amharic (Ge\'ez script) and English code-switching as spoken. If silence or unclear noise, return empty string. Output ONLY the transcription.' },
+                            { inlineData: { mimeType: mime, data: b64 } }
+                          ]
+                        }]
+                      })
+                    }
+                  );
+                  if (res.ok) {
+                    const data = await res.json();
+                    const out = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+                    if (out) commitFinalLine(out);
+                  }
+                } catch (e) {}
+                setInterimText('');
+              }
+              if (isListening && isTurboActive()) recordChunk();
+            };
+
+            turboRecorder.start();
+            turboLoopTimer = setTimeout(() => {
+              if (turboRecorder && turboRecorder.state === 'recording') turboRecorder.stop();
+            }, 4500);
+          };
+
+          recordChunk();
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function stopTurboLoop() {
+        clearTimeout(turboLoopTimer);
+        if (turboRecorder && turboRecorder.state === 'recording') {
+          try { turboRecorder.stop(); } catch (e) {}
+        }
+        turboRecorder = null;
+        if (turboStream) {
+          turboStream.getTracks().forEach(t => t.stop());
+          turboStream = null;
+        }
+      }
+
+      async function startListening() {
+        if (radarActive) stopSoundRadar(); // Release mic cleanly
+        hideErrorBanner();
+        isListening = true;
+        updateMicButtonUI();
+        setInterimText('');
+        acquireWakeLock();
+
+        // 1. Optional AI Bilingual Turbo (Online + Key present)
+        if (isTurboActive()) {
+          const ok = await startTurboLoop();
+          if (ok) return;
+        }
+
+        const primaryLang = prefs.langMode === 'both' ? prefs.anchor : prefs.langMode;
+        const secondaryLang = primaryLang === 'am-ET' ? 'en-US' : 'am-ET';
+        const dualLanguage = prefs.langMode === 'both';
+        const preferOffline = prefs.speedMode === 'offline' || (prefs.speedMode === 'auto' && !navigator.onLine);
+
+        // 2. Native Android SemaSpeechPlugin.java Bridge
+        if (NativeSpeech) {
+          try {
+            bindNativeListenersOnce();
+            const avail = await NativeSpeech.available();
+            if (avail && avail.available === false) {
+              showErrorBanner('Speech recognition service not available on this device.', true);
+              await stopListening();
+              return;
+            }
+            const perm = await NativeSpeech.requestPermissions();
+            if (perm && perm.microphone === 'denied') {
+              showErrorBanner('Microphone permission denied. Please enable it in Android Settings.', true);
+              await stopListening();
+              return;
+            }
+            await NativeSpeech.start({
+              language: primaryLang,
+              secondaryLanguage: secondaryLang,
+              dualLanguage,
+              preferOffline,
+              continuous: true,
+              partialResults: true,
+              mode: prefs.speedMode
+            });
+            return;
+          } catch (e) {
+            showErrorBanner('Native speech error: ' + (e?.message || 'Check offline packs'), true);
+            await stopListening();
+            return;
+          }
+        }
+
+        // 3. Web Speech API Fallback (Chrome / Desktop)
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          showErrorBanner('ይህ ብራውዘር ቀጥታ ድምፅ መለየትን አይደግፍም። Chrome ወይም Android APK ይጠቀሙ።', false);
+          await stopListening();
+          return;
+        }
+
+        try {
+          if (webRec) { try { webRec.onend = null; webRec.stop(); } catch (e) {} }
+          webRec = new SR();
+          webRec.continuous = true;
+          webRec.interimResults = true;
+          webRec.maxAlternatives = 1;
+          webRec.lang = primaryLang;
+
+          webRec.onstart = () => {
+            document.getElementById('listeningStatusText').textContent = 'Listening / እያዳመጠ';
+          };
+
+          webRec.onresult = (ev) => {
+            let interim = '';
+            for (let i = ev.resultIndex; i < ev.results.length; i++) {
+              const r = ev.results[i];
+              if (r.isFinal) commitFinalLine(r[0].transcript);
+              else interim += r[0].transcript;
+            }
+            setInterimText(interim);
+          };
+
+          webRec.onerror = (ev) => {
+            if (ev.error === 'not-allowed') {
+              showErrorBanner('እባክዎ የማይክሮፎን ፈቃድ ይስጡ / Allow microphone permission.', true);
+              stopListening();
+            } else if (ev.error === 'network') {
+              showToast('Offline: Use Android APK with offline speech packs.');
+            }
+          };
+
+          webRec.onend = () => {
+            if (isListening) {
+              setTimeout(() => { if (isListening) { try { webRec.start(); } catch (e) {} } }, 80);
+            }
+          };
+
+          webRec.start();
+        } catch (e) {
+          await stopListening();
+        }
+      }
+
+      async function stopListening() {
+        isListening = false;
+        releaseWakeLock();
+        stopTurboLoop();
+        if (NativeSpeech) {
+          try { await NativeSpeech.stop(); } catch (e) {}
+        }
+        if (webRec) {
+          try { webRec.onend = null; webRec.stop(); } catch (e) {}
+        }
+        updateMicButtonUI();
+        setInterimText('');
+      }
+
+      function restartIfListening() {
+        if (!isListening) return;
+        stopListening().then(() => setTimeout(startListening, 90));
+      }
+
+      /* ------------------------------------------------------------------------
+         4. OFFLINE SOUND RADAR (RMS dB LEVEL + VIBRATION + ROSE FLASH)
+         ------------------------------------------------------------------------ */
+      let radarActive = false;
+      let radarStream = null;
+      let radarCtx = null;
+      let radarAnalyser = null;
+      let radarRaf = null;
+      let lastRadarAlert = 0;
+
+      async function startSoundRadar() {
+        if (isListening) await stopListening();
+        if (!navigator.mediaDevices?.getUserMedia) {
+          showToast('Microphone unavailable');
+          return;
+        }
+        try {
+          radarStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          radarCtx = new Ctx();
+          const src = radarCtx.createMediaStreamSource(radarStream);
+          radarAnalyser = radarCtx.createAnalyser();
+          radarAnalyser.fftSize = 512;
+          src.connect(radarAnalyser);
+
+          radarActive = true;
+          const btn = document.getElementById('toggleRadarBtn');
+          btn.textContent = 'ዝጋ / OFF';
+          btn.className = 'btn btn-danger btn-sm';
+          radarLoop();
+          showToast('📡 Sound Radar Active (100% Offline)');
+        } catch (e) {
+          showToast('Allow microphone permission for Sound Radar');
+        }
+      }
+
+      function stopSoundRadar() {
+        radarActive = false;
+        cancelAnimationFrame(radarRaf);
+        if (radarStream) { radarStream.getTracks().forEach(t => t.stop()); radarStream = null; }
+        if (radarCtx) { try { radarCtx.close(); } catch (e) {} radarCtx = null; }
+        document.getElementById('radarFill').style.width = '0%';
+        document.getElementById('radarDbBadge').textContent = '-- dB';
+        document.body.classList.remove('radar-alert-active');
+        const btn = document.getElementById('toggleRadarBtn');
+        btn.textContent = 'አብራ / ON';
+        btn.className = 'btn btn-primary btn-sm';
+      }
+
+      function radarLoop() {
+        if (!radarActive || !radarAnalyser) return;
+        const buf = new Float32Array(radarAnalyser.fftSize);
+        radarAnalyser.getFloatTimeDomainData(buf);
+        let sumSq = 0;
+        for (let i = 0; i < buf.length; i++) sumSq += buf[i] * buf[i];
+        const rms = Math.sqrt(sumSq / buf.length);
+        const db = rms > 0.0001 ? Math.max(0, Math.round(20 * Math.log10(rms) + 95)) : 0;
+        const pct = Math.min(100, Math.round((db / 100) * 100));
+
+        document.getElementById('radarDbBadge').textContent = db + ' dB';
+        document.getElementById('radarFill').style.width = pct + '%';
+
+        const sensVal = Number(document.getElementById('radarSens').value); // 1=Low(80dB), 2=Med(68dB), 3=High(56dB)
+        const threshold = sensVal === 3 ? 56 : sensVal === 2 ? 68 : 80;
+
+        if (db >= threshold && Date.now() - lastRadarAlert > 2600) {
+          lastRadarAlert = Date.now();
+          document.getElementById('radarAlertBanner').classList.remove('hidden');
+          document.body.classList.add('radar-alert-active');
+          if (navigator.vibrate) navigator.vibrate([220, 100, 220]);
+          setTimeout(() => document.body.classList.remove('radar-alert-active'), 2400);
+        }
+        radarRaf = requestAnimationFrame(radarLoop);
+      }
+
+      /* ------------------------------------------------------------------------
+         5. RENDERING: TRANSCRIPT, REPLY PHRASES & EXPANDABLE NOTES
+         ------------------------------------------------------------------------ */
+      function renderTranscript() {
+        const listEl = document.getElementById('transcriptList');
+        const feedEl = document.getElementById('transcriptFeed');
+        document.getElementById('emptyFeed').classList.toggle('hidden', liveLines.length > 0);
+        listEl.innerHTML = '';
+
+        liveLines.forEach(line => {
+          const badge = detectScriptBadge(line.text);
+          const card = document.createElement('div');
+          card.className = 'caption-card' + (line.starred ? ' starred' : '');
+          card.innerHTML = `
+            <div class="caption-meta">
+              <div><span class="script-badge ${badge.cls}">${badge.label}</span><span>${esc(line.time)}</span></div>
+              <div class="caption-actions">
+                <button class="mini-icon-btn copy-ln-btn" type="button" title="Copy">📋</button>
+                <button class="mini-icon-btn star-ln-btn ${line.starred ? 'starred' : ''}" type="button" title="Star key point">⭐</button>
+              </div>
+            </div>
+            <div class="caption-text">${esc(line.text)}</div>
+          `;
+          card.querySelector('.copy-ln-btn').addEventListener('click', () => copyText(line.text));
+          card.querySelector('.star-ln-btn').addEventListener('click', () => {
+            line.starred = !line.starred;
+            renderTranscript();
+          });
+          listEl.appendChild(card);
+        });
+
+        feedEl.scrollTop = feedEl.scrollHeight;
+        document.getElementById('scrollBottomBtn').classList.add('hidden');
+      }
+
+      function renderPhrases() {
+        const grid = document.getElementById('phrasesGrid');
+        grid.innerHTML = '';
+        const makeCard = (p, isCustom) => {
+          const el = document.createElement('div');
+          el.className = 'phrase-card';
+          el.innerHTML = `
+            ${isCustom ? '<button class="phrase-del" type="button" aria-label="Delete">✕</button>' : ''}
+            <div style="font-weight:700; font-size:0.88rem; padding-right:${isCustom ? '24px' : '0'};">${esc(p.am)}</div>
+            ${p.en ? `<div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">${esc(p.en)}</div>` : ''}
+          `;
+          el.addEventListener('click', (e) => {
+            if (e.target.closest('.phrase-del')) return;
+            const full = p.en ? `${p.am}\n${p.en}` : p.am;
+            document.getElementById('replyTextarea').value = full;
+            openGiantDisplay(full);
+          });
+          if (isCustom) {
+            el.querySelector('.phrase-del').addEventListener('click', () => {
+              customPhrases = customPhrases.filter(x => x.id !== p.id);
+              savePhrases();
+              renderPhrases();
+            });
+          }
+          grid.appendChild(el);
+        };
+        DEFAULT_PHRASES.forEach(p => makeCard(p, false));
+        customPhrases.forEach(p => makeCard(p, true));
+      }
+
+      function openGiantDisplay(text) {
+        const clean = (text || '').trim();
+        if (!clean) { showToast('እባክዎ መልዕክት ይጻፉ / Type a reply first'); return; }
+        document.getElementById('giantText').textContent = clean;
+        document.getElementById('giantStage').classList.remove('flipped');
+        document.getElementById('fullscreenOverlay').classList.add('open');
+      }
+
+      function speakReply(text) {
+        try {
+          if ('speechSynthesis' in window && text.trim()) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.rate = 0.94;
+            window.speechSynthesis.speak(u);
+          } else {
+            showToast('Speech synthesis unavailable');
+          }
+        } catch (e) {}
+      }
+
+      function renderNotes() {
+        const q = document.getElementById('notesSearchInput').value.trim().toLowerCase();
+        const container = document.getElementById('notesList');
+        const filtered = savedNotes.filter(n => {
+          if (notesStarOnly && !n.lines.some(l => l.starred)) return false;
+          if (!q) return true;
+          return n.title.toLowerCase().includes(q) || n.lines.some(l => l.text.toLowerCase().includes(q));
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="panel" style="text-align:center; color:var(--text-muted);">ምንም ማስታወሻ አልተገኘም / No saved notes found.</div>';
+          return;
+        }
+
+        const presetMap = { class: '🎓 Class', meeting: '💼 Meeting', talk: '💬 Talk' };
+        container.innerHTML = '';
+
+        filtered.forEach(note => {
+          const isExpanded = expandedNoteIds.has(note.id);
+          const starCount = note.lines.filter(l => l.starred).length;
+          const displayLines = notesStarOnly ? note.lines.filter(l => l.starred) : note.lines;
+
+          const card = document.createElement('div');
+          card.className = 'note-card';
+          card.innerHTML = `
+            <div class="note-header">
+              <div>
+                <div style="font-weight:700; font-size:0.94rem;">${esc(note.title)}</div>
+                <div style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;">
+                  <span class="script-badge">${presetMap[note.preset] || 'Note'}</span>
+                  ${esc(note.createdAt)} • ${note.lines.length} lines • ⭐ ${starCount}
+                </div>
+              </div>
+              <span style="font-weight:800; color:var(--text-muted);">${isExpanded ? '▲' : '▼'}</span>
+            </div>
+            <div class="note-body ${isExpanded ? '' : 'hidden'}">
+              <div style="margin:10px 0; max-height:240px; overflow-y:auto;">
+                ${displayLines.map(l => {
+                  const b = detectScriptBadge(l.text);
+                  return `<div class="caption-card ${l.starred ? 'starred' : ''}" style="padding:8px 10px;">
+                    <div class="caption-meta"><div><span class="script-badge ${b.cls}">${b.label}</span>${esc(l.time)}</div><span>${l.starred ? '⭐' : ''}</span></div>
+                    <div style="font-size:0.92rem;">${esc(l.text)}</div>
+                  </div>`;
+                }).join('')}
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:space-between;">
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button class="btn btn-outline btn-sm n-copy" type="button">Copy All</button>
+                  <button class="btn btn-outline btn-sm n-txt" type="button">⬇ .txt</button>
+                  <button class="btn btn-outline btn-sm n-json" type="button">⬇ .json</button>
+                </div>
+                <button class="btn btn-danger btn-sm n-del" type="button">🗑 Delete</button>
+              </div>
+            </div>
+          `;
+
+          card.querySelector('.note-header').addEventListener('click', () => {
+            if (expandedNoteIds.has(note.id)) expandedNoteIds.delete(note.id);
+            else expandedNoteIds.add(note.id);
+            renderNotes();
+          });
+
+          card.querySelector('.n-copy').addEventListener('click', () => {
+            copyText(note.title + '\n\n' + displayLines.map(l => `[${l.time}] ${l.starred ? '⭐ ' : ''}${l.text}`).join('\n'));
+          });
+          card.querySelector('.n-txt').addEventListener('click', () => {
+            const txt = note.title + '\n\n' + displayLines.map(l => `[${l.time}] ${l.starred ? '⭐ ' : ''}${l.text}`).join('\n');
+            downloadFile(note.title.replace(/[^a-z0-9]/gi, '_') + '.txt', txt, 'text/plain;charset=utf-8');
+          });
+          card.querySelector('.n-json').addEventListener('click', () => {
+            downloadFile(note.title.replace(/[^a-z0-9]/gi, '_') + '.json', JSON.stringify(note, null, 2), 'application/json');
+          });
+          card.querySelector('.n-del').addEventListener('click', () => {
+            savedNotes = savedNotes.filter(x => x.id !== note.id);
+            saveNotes();
+            renderNotes();
+            showToast('Session deleted');
+          });
+
+          container.appendChild(card);
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         6. EVENT BINDINGS & INIT
+         ------------------------------------------------------------------------ */
+      function bindEvents() {
+        // Bottom Tabs
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+            document.getElementById(`view-${btn.dataset.view}`).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
+            if (btn.dataset.view === 'notes') renderNotes();
+          });
+        });
+
+        // Header Controls
+        document.getElementById('fontDecBtn').addEventListener('click', () => {
+          prefs.fontSize = Math.max(16, prefs.fontSize - 2);
+          savePrefs(); applyUI();
+        });
+        document.getElementById('fontIncBtn').addEventListener('click', () => {
+          prefs.fontSize = Math.min(34, prefs.fontSize + 2);
+          savePrefs(); applyUI();
+        });
+        document.getElementById('themeCycleBtn').addEventListener('click', () => {
+          const order = ['obsidian', 'platinum', 'contrast'];
+          prefs.theme = order[(order.indexOf(prefs.theme) + 1) % order.length];
+          savePrefs(); applyUI();
+          showToast('Theme: ' + prefs.theme);
+        });
+
+        // Presets, Language, Anchor, Speed
+        document.querySelectorAll('[data-preset]').forEach(b => {
+          b.addEventListener('click', () => {
+            prefs.preset = b.dataset.preset;
+            if (prefs.preset === 'class' || prefs.preset === 'meeting') prefs.langMode = 'both';
+            savePrefs(); applyUI(); restartIfListening();
+          });
+        });
+        document.querySelectorAll('[data-lang]').forEach(b => {
+          b.addEventListener('click', () => {
+            prefs.langMode = b.dataset.lang;
+            savePrefs(); applyUI(); restartIfListening();
+          });
+        });
+
+        const flipAnchor = () => {
+          prefs.anchor = prefs.anchor === 'am-ET' ? 'en-US' : 'am-ET';
+          savePrefs(); applyUI(); restartIfListening();
+        };
+        document.getElementById('anchorToggleBtn').addEventListener('click', flipAnchor);
+        document.getElementById('liveSwitchAnchorBtn').addEventListener('click', flipAnchor);
+
+        document.querySelectorAll('[data-speed]').forEach(b => {
+          b.addEventListener('click', () => {
+            prefs.speedMode = b.dataset.speed;
+            savePrefs(); applyUI(); restartIfListening();
+          });
+        });
+
+        // Online/Offline Events
+        window.addEventListener('online', () => { updateStatusIndicators(); if (prefs.speedMode === 'auto') restartIfListening(); });
+        window.addEventListener('offline', () => { updateStatusIndicators(); if (prefs.speedMode === 'auto') restartIfListening(); });
+
+        // Transcript Scroll-to-Bottom Pill
+        const feedEl = document.getElementById('transcriptFeed');
+        feedEl.addEventListener('scroll', () => {
+          const nearBottom = feedEl.scrollHeight - feedEl.scrollTop - feedEl.clientHeight < 48;
+          document.getElementById('scrollBottomBtn').classList.toggle('hidden', nearBottom);
+        });
+        document.getElementById('scrollBottomBtn').addEventListener('click', () => {
+          feedEl.scrollTop = feedEl.scrollHeight;
+        });
+
+        // Error Banner Actions
+        document.getElementById('closeErrorBannerBtn').addEventListener('click', hideErrorBanner);
+        document.getElementById('errorOfflineSettingsBtn').addEventListener('click', openOfflineSettings);
+        document.getElementById('errorSwitchOnlineBtn').addEventListener('click', () => {
+          prefs.speedMode = 'online';
+          savePrefs(); applyUI(); hideErrorBanner(); startListening();
+        });
+
+        // Mic & Session Actions
+        document.getElementById('micMainBtn').addEventListener('click', () => {
+          if (isListening) stopListening(); else startListening();
+        });
+        document.getElementById('saveSessionBtn').addEventListener('click', () => {
+          if (liveLines.length === 0) { showToast('የሚቀመጥ ጽሑፍ የለም / No captions yet'); return; }
+          document.getElementById('sessionTitleInput').value = '';
+          document.getElementById('saveModal').classList.add('open');
+        });
+        document.getElementById('closeSaveModalBtn').addEventListener('click', () => document.getElementById('saveModal').classList.remove('open'));
+        document.getElementById('saveSessionForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('sessionTitleInput').value.trim();
+          if (!title) return;
+          savedNotes.unshift({
+            id: 'note_' + Date.now(),
+            title,
+            preset: prefs.preset,
+            createdAt: new Date().toLocaleString(),
+            lines: JSON.parse(JSON.stringify(liveLines))
+          });
+          saveNotes();
+          document.getElementById('saveModal').classList.remove('open');
+          showToast('💾 ማስታወሻ ተቀምጧል / Session saved');
+        });
+
+        document.getElementById('clearSessionBtn').addEventListener('click', () => {
+          if (liveLines.length > 0) document.getElementById('clearModal').classList.add('open');
+        });
+        document.getElementById('cancelClearBtn').addEventListener('click', () => document.getElementById('clearModal').classList.remove('open'));
+        document.getElementById('confirmClearBtn').addEventListener('click', () => {
+          liveLines = []; renderTranscript();
+          document.getElementById('clearModal').classList.remove('open');
+        });
+
+        // Reply & Giant Display
+        document.getElementById('showBigBtn').addEventListener('click', () => openGiantDisplay(document.getElementById('replyTextarea').value));
+        document.getElementById('speakReplyBtn').addEventListener('click', () => speakReply(document.getElementById('replyTextarea').value));
+        document.getElementById('clearReplyBtn').addEventListener('click', () => { document.getElementById('replyTextarea').value = ''; });
+        document.getElementById('flipDisplayBtn').addEventListener('click', () => document.getElementById('giantStage').classList.toggle('flipped'));
+        document.getElementById('giantZoomSlider').addEventListener('input', (e) => {
+          document.getElementById('giantText').style.fontSize = e.target.value + 'px';
+        });
+        document.getElementById('fsSpeakBtn').addEventListener('click', () => speakReply(document.getElementById('giantText').textContent));
+        document.getElementById('closeFsBtn').addEventListener('click', () => document.getElementById('fullscreenOverlay').classList.remove('open'));
+
+        document.getElementById('openAddPhraseBtn').addEventListener('click', () => document.getElementById('phraseModal').classList.add('open'));
+        document.getElementById('closePhraseModalBtn').addEventListener('click', () => document.getElementById('phraseModal').classList.remove('open'));
+        document.getElementById('addPhraseForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const am = document.getElementById('phraseAmInput').value.trim();
+          const en = document.getElementById('phraseEnInput').value.trim();
+          if (!am) return;
+          customPhrases.push({ id: 'cp_' + Date.now(), am, en });
+          savePhrases(); renderPhrases(); e.target.reset();
+          document.getElementById('phraseModal').classList.remove('open');
+          showToast('Quick phrase added');
+        });
+
+        // Notes Search & Filter
+        document.getElementById('notesSearchInput').addEventListener('input', renderNotes);
+        document.getElementById('filterAllNotesBtn').addEventListener('click', () => {
+          notesStarOnly = false;
+          document.getElementById('filterAllNotesBtn').classList.add('active');
+          document.getElementById('filterStarNotesBtn').classList.remove('active');
+          renderNotes();
+        });
+        document.getElementById('filterStarNotesBtn').addEventListener('click', () => {
+          notesStarOnly = true;
+          document.getElementById('filterStarNotesBtn').classList.add('active');
+          document.getElementById('filterAllNotesBtn').classList.remove('active');
+          renderNotes();
+        });
+
+        // Tools: Sound Radar, Offline Packs, Theme, Turbo
+        document.getElementById('toggleRadarBtn').addEventListener('click', () => {
+          if (radarActive) stopSoundRadar(); else startSoundRadar();
+        });
+        document.getElementById('dismissRadarBtn').addEventListener('click', () => {
+          document.getElementById('radarAlertBanner').classList.add('hidden');
+          document.body.classList.remove('radar-alert-active');
+        });
+        document.getElementById('radarSens').addEventListener('input', (e) => {
+          const map = { '1': 'Low', '2': 'Medium', '3': 'High' };
+          document.getElementById('radarSensLabel').textContent = map[e.target.value] || 'Medium';
+        });
+
+        document.getElementById('openOfflinePacksBtn').addEventListener('click', openOfflineSettings);
+
+        document.querySelectorAll('[data-theme]').forEach(b => {
+          b.addEventListener('click', () => { prefs.theme = b.dataset.theme; savePrefs(); applyUI(); });
+        });
+        document.getElementById('fontSlider').addEventListener('input', (e) => {
+          prefs.fontSize = Number(e.target.value); savePrefs(); applyUI();
+        });
+        document.getElementById('wakeLockToggle').addEventListener('change', (e) => {
+          prefs.wakeLock = e.target.checked; savePrefs();
+        });
+
+        document.getElementById('turboToggle').addEventListener('change', (e) => {
+          prefs.turbo = e.target.checked; savePrefs(); applyUI();
+        });
+        document.getElementById('saveKeyBtn').addEventListener('click', () => {
+          localStorage.setItem(LS.apiKey, document.getElementById('geminiKeyInput').value.trim());
+          updateStatusIndicators();
+          showToast('API Key saved locally');
+        });
+      }
+
+      async function openOfflineSettings() {
+        if (NativeSpeech && typeof NativeSpeech.openOfflineSpeechSettings === 'function') {
+          try { await NativeSpeech.openOfflineSpeechSettings(); return; } catch (e) {}
+        }
+        showToast('Open Android Settings → System → Languages → On-device speech recognition');
+      }
+
+      function init() {
+        loadState();
+        applyUI();
+        renderTranscript();
+        renderPhrases();
+        renderNotes();
+        bindEvents();
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
