@@ -1,0 +1,61 @@
+name: Build Sema Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Verify Sema web entry file
+        run: |
+          mkdir -p www
+          if [ ! -f "www/index.html" ] && [ -f "www/sema.html" ]; then
+            cp www/sema.html www/index.html
+          elif [ ! -f "www/index.html" ] && [ -f "sema.html" ]; then
+            cp sema.html www/index.html
+          fi
+          test -f www/index.html
+
+      - name: Install Capacitor packages
+        run: npm install
+
+      - name: Add Android platform & inject SemaSpeech native plugin
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          node patch-android.mjs
+          npx cap sync android
+
+      - name: Compile Sema Android APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Prepare APK file
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Sema-Android-App.apk
+
+      - name: Upload Sema APK for Download
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sema-Android-APK
+          path: Sema-Android-App.apk
