@@ -1,0 +1,95 @@
+name: Build Sema iOS IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify Sema web entry file
+        run: |
+          mkdir -p www
+          if [ ! -f "www/index.html" ] && [ -f "www/sema.html" ]; then
+            cp www/sema.html www/index.html
+          elif [ ! -f "www/index.html" ] && [ -f "sema.html" ]; then
+            cp sema.html www/index.html
+          fi
+          test -f www/index.html
+
+      - name: Install Capacitor & Assets packages
+        run: npm install
+
+      - name: Add iOS platform & inject SemaSpeech native Swift plugin
+        run: |
+          if [ ! -d "ios" ]; then
+            npx cap add ios
+          fi
+          node patch-ios.mjs
+          npx cap sync ios
+
+      - name: Generate iOS App Icons & Splash from assets/
+        run: |
+          if ls assets/logo.* 1> /dev/null 2>&1 || ls assets/icon-only.* 1> /dev/null 2>&1; then
+            npx capacitor-assets generate --ios \
+              --iconBackgroundColor '#080D18' \
+              --iconBackgroundColorDark '#080D18' \
+              --splashBackgroundColor '#080D18' \
+              --splashBackgroundColorDark '#080D18'
+          else
+            echo "No custom icon found in assets/; using default Capacitor icon."
+          fi
+
+      - name: Compile Sema iOS App (Unsigned Release)
+        working-directory: ios/App
+        run: |
+          if [ -d "App.xcworkspace" ]; then
+            xcodebuild \
+              -workspace App.xcworkspace \
+              -scheme App \
+              -configuration Release \
+              -sdk iphoneos \
+              -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              SWIFT_STRICT_CONCURRENCY=minimal \
+              build
+          else
+            xcodebuild \
+              -project App.xcodeproj \
+              -scheme App \
+              -configuration Release \
+              -sdk iphoneos \
+              -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              SWIFT_STRICT_CONCURRENCY=minimal \
+              build
+          fi
+
+      - name: Package Unsigned .ipa
+        run: |
+          APP_PATH=$(find ios/App/build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -n 1)
+          test -n "$APP_PATH"
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          zip -r Sema-iOS-Unsigned.ipa Payload
+
+      - name: Upload Sema iPhone IPA for Download
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sema-iOS-IPA
+          path: Sema-iOS-Unsigned.ipa
