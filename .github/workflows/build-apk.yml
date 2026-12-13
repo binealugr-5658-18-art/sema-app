@@ -34,7 +34,7 @@ jobs:
           fi
           test -f www/index.html
 
-      - name: Install Capacitor packages
+      - name: Install Capacitor & Assets packages
         run: npm install
 
       - name: Add Android platform & inject SemaSpeech native plugin
@@ -44,6 +44,28 @@ jobs:
           fi
           node patch-android.mjs
           npx cap sync android
+
+      - name: Normalize & Generate Android App Icons from assets/
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            const path = require('node:path');
+            const dir = path.resolve('assets');
+            if (fs.existsSync(dir)) {
+              const files = fs.readdirSync(dir).filter((f) => /\.(png|jpe?g)$/i.test(f));
+              if (!files.some((f) => /^logo\.(png|jpe?g)$/i.test(f)) && files.length > 0) {
+                const ext = path.extname(files[0]).toLowerCase() === '.png' ? '.png' : '.jpg';
+                fs.copyFileSync(path.join(dir, files[0]), path.join(dir, 'logo' + ext));
+              }
+            }
+          "
+          if ls assets/logo.* 1> /dev/null 2>&1 || ls assets/icon-only.* 1> /dev/null 2>&1; then
+            npx capacitor-assets generate --android \
+              --iconBackgroundColor '#080D18' \
+              --iconBackgroundColorDark '#080D18' \
+              --splashBackgroundColor '#080D18' \
+              --splashBackgroundColorDark '#080D18'
+          fi
 
       - name: Compile Sema Android APK
         working-directory: android
